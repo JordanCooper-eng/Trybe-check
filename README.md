@@ -10,11 +10,11 @@ disclosed AI character.
    `tesseract` (OCR check of the disclosure), `faster-whisper` (captions from audio), `espeak-ng` (dry-run voice only).
    macOS: `brew install ffmpeg tesseract espeak-ng && pip3 install pyyaml pillow pytest faster-whisper`.
 2. **Runway (hosted MCP, Max plan)**: `claude mcp add --transport http runway https://mcp.runwayml.com/mcp`, then
-   run `/mcp` in Claude Code and sign in. Keep the server name **`runway`**: the budget hook and agents match `mcp__runway__*`.
+   run `/mcp` in Claude Code and sign in. The hosted connector shows up as **`Runway_MCP`** (tools `mcp__Runway_MCP__*`). The budget hook matches any MCP server with "runway" in its name; only the four tools in `priced_tools` (pricing.yaml) can spend credits.
 3. **Map the real tool names**: in Claude Code, ask "list the runway MCP tools and their input fields". Then update
    `readonly_tool_patterns` and `tool_defaults` in `config/pricing.yaml` so status calls pass and generation calls are priced.
 4. **Verify prices**: compare each model's in-app credit cost (Max plan) with `config/pricing.yaml` and set `verified:`.
-   Voice design (`eleven_ttv_v3`) has `rate: null` and stays **blocked** until you fill it in.
+   The hosted connector has no voice design; characters use Runway's stock preset voices (never clones).
 5. **Ask Trybe support** the 8 questions in `playbook/trybe-ai-policy.md` and paste the answer there.
 6. `python3 -m pytest -q tests/`: all tests should pass.
 

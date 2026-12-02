@@ -29,5 +29,5 @@ and ffmpeg frame grabs. Write only `qa.md` (and frames).
 ## Output: `deliverables/<brand>/<ad-id>/qa.md`
 Header `# QA <ad-id> v<N>: PASS` or `FAIL`. A table: check | result | evidence (timestamp or frame or line) | fix.
 For every FAIL, give the **cheapest fix** (e.g. "edit-only: rewrite line s2 and re-voice, $0.01" versus "regenerate shot s3
-on gen4.5, about 72 credits"). Increment `qa_fail_count` for the ad (recommend this to the orchestrator). **On a second FAIL of the same
+on gen-4.5, about 72 credits"). Increment `qa_fail_count` for the ad (recommend this to the orchestrator). **On a second FAIL of the same
 ad, escalate to Max** with a short summary. Never mark PASS with any open FAIL. WARNs need a one-line justification.

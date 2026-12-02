@@ -1,1 +1,2 @@
 date,category,brand,ad_id,shot_id,model,credits,usd,note,status
+2026-12-02,runway_credits,_cast,char-juno,,unknown (other session),160,1.60,"8 Juno reference images made by a separate Claude session on branch claude/runway-guard, 2026-12-02 22:31-22:33 UTC; actual from plan balance 9500->9340",actual

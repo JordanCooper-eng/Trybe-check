@@ -21,7 +21,7 @@ edit-denied). Only Max changes caps.
 ## Jobs
 - **Estimates**: `python3 scripts/estimate.py <ad-dir>/shot_plan.yaml --update-submission`. Shots × seconds × model rate ×
   expected takes (2–4) + stills + voice. Report the total, the caps check and whether a storyboard is required. If over the
-  per-ad cap, propose the cheapest redesign (packshot_local product shots, gen4_turbo finals for B-roll, shorter dialogue, fewer
+  per-ad cap, propose the cheapest redesign (packshot_local product shots, gen-4-turbo finals for B-roll, shorter dialogue, fewer
   character shots) and say what each saves.
 - At the start of each month: `python3 scripts/ledger.py ensure-subscriptions`.
 - Hygiene: flag pending rows older than 2 days (unsettled estimates) and ask the producer to settle or void them.

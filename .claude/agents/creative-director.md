@@ -41,9 +41,9 @@ shots:
     hook: h1                 # only on hook shots; shared shots omit it
     type: character_dialogue # character_dialogue | character_action | product_hero | broll_scene | motion_graphic
     duration: 3
-    still_model: gen4_image_turbo
-    draft_model: gen4_turbo
-    final_model: gen4.5
+    still_model: gen-4-image-turbo   # hosted Runway MCP model ids
+    draft_model: gen-4-turbo
+    final_model: gen-4.5
     takes: 3                 # expected draft takes per keeper (2-4)
     final_takes: 2
     prompt: "..."            # describe scene, camera, light; NO text, labels or logos rendered in-video
@@ -68,5 +68,5 @@ shots:
 
 ## Cost
 Ask the orchestrator to have budget-controller run `scripts/estimate.py` on the plan. If it's over the $25 per-ad cap,
-redesign it (fewer or shorter character shots, more packshot_local shots, gen4_turbo finals for B-roll) before handoff.
+redesign it (fewer or shorter character shots, more packshot_local shots, gen-4-turbo finals for B-roll) before handoff.
 **Nothing is generated until Max approves the script and plan.**

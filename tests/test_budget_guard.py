@@ -187,3 +187,87 @@ def test_malformed_payload_fails_closed(studio):
     env = dict(os.environ, STUDIO_ROOT=str(studio))
     r = subprocess.run([sys.executable, str(GUARD)], input="not json", capture_output=True, text=True, env=env)
     assert r.returncode == 2
+
+
+# ---- hosted Runway MCP (server "Runway_MCP") ----
+H = "mcp__Runway_MCP__"
+
+
+def test_hosted_readonly_tools_pass_without_logging(studio):
+    for name in ("whoami", "get_task", "show_plans_and_credits", "search_voices", "init_upload", "list_characters"):
+        d, _ = run(studio, H + name, {})
+        assert d == "allow", name
+    assert ledger_rows(studio) == []
+
+
+def test_hosted_unlisted_paid_tools_blocked(studio):
+    for name in ("create_ad", "generate_multishot_video", "generate_product_marketing_video", "run_workflow",
+                 "generate_music", "edit_video", "upscale_video", "generate_3d_model"):
+        d, r = run(studio, H + name, {"promptText": "x"})
+        assert d == "deny" and "allowlist" in r.stderr, name
+    d, _ = run(studio, "mcp__runway-dev__delete_avatar", {"id": "x"})
+    assert d == "deny"
+
+
+def test_hosted_image_priced_by_model_count_and_size(studio):
+    d, _ = run(studio, H + "generate_image", {"promptText": "x", "model": "nano-banana-pro", "count": 4})
+    assert d == "allow" and float(ledger_rows(studio)[-1]["credits"]) == 80.0
+    d, _ = run(studio, H + "generate_image", {"promptText": "x", "count": 2, "imageSize": "4K"})  # default model
+    assert d == "allow" and float(ledger_rows(studio)[-1]["credits"]) == 80.0
+    d, _ = run(studio, H + "generate_image", {"promptText": "x", "model": "gpt-image-2"})  # unpriced
+    assert d == "deny"
+
+
+def test_hosted_video_defaults_and_resolution(studio):
+    d, _ = run(studio, H + "generate_video", {"promptText": "x", "model": "gen-4-turbo", "duration": 5})
+    assert d == "allow" and float(ledger_rows(studio)[-1]["credits"]) == 25.0
+    d, _ = run(studio, H + "generate_video", {"promptText": "x"})  # seedance-2.5, 10 s, 720p
+    assert d == "allow" and float(ledger_rows(studio)[-1]["credits"]) == 300.0
+    d, _ = run(studio, H + "generate_video", {"promptText": "x", "model": "seedance-2.5", "duration": 4, "draft": True})
+    assert d == "allow" and float(ledger_rows(studio)[-1]["credits"]) == 80.0
+    # 4K seedance for 10 s = 1,100 credits = $11 -> fine alone; unknown resolution prices at the max
+    d, _ = run(studio, H + "generate_video", {"promptText": "x", "model": "seedance-2.5", "duration": 4, "resolution": "8k"})
+    assert d == "allow" and float(ledger_rows(studio)[-1]["credits"]) == 440.0
+    d, _ = run(studio, H + "generate_video", {"promptText": "x", "model": "kling-o3-pro", "duration": 5})
+    assert d == "deny"
+
+
+def test_hosted_video_over_per_ad_cap_denied(studio):
+    add_ledger(studio, brand="acme", ad_id="ad1", credits="2000", usd="20.00")
+    d, r = run(studio, H + "generate_video", {"promptText": "x", "model": "gen-4.5", "duration": 10})  # 120 cr = $1.20 ok
+    assert d == "allow"
+    d, r = run(studio, H + "generate_video", {"promptText": "x", "model": "seedance-2.5", "resolution": "1080p", "duration": 10})
+    assert d == "deny" and "Per-ad cap" in r.stderr  # 680 cr = $6.80 > remaining
+
+
+def test_hosted_generation_needs_approved_ad(studio):
+    set_job(studio, "acme", "ad_unapproved")
+    d, _ = run(studio, H + "generate_image", {"promptText": "x", "model": "gen-4"})
+    assert d == "deny"
+
+
+def test_hosted_speech_and_talking_video(studio):
+    d, _ = run(studio, H + "generate_speech", {"text": "a" * 500})  # eleven_v4 5/1000
+    assert d == "allow" and float(ledger_rows(studio)[-1]["credits"]) == 2.5
+    d, _ = run(studio, H + "generate_talking_video", {"script": "b" * 450, "model": "veo-3.1"})  # model forced
+    assert d == "allow" and float(ledger_rows(studio)[-1]["credits"]) == 18.0
+    d, _ = run(studio, H + "generate_talking_video", {"audio": {"url": "https://x/a.mp3"}})  # no text to price
+    assert d == "deny"
+
+
+def test_hosted_create_character_needs_cast_job(studio):
+    d, _ = run(studio, H + "create_character", {"voice": "clara", "image": {"url": "https://x/y.png"}})
+    assert d == "deny"  # active job is an ad
+    set_job(studio, "_cast", "char-test", kind="cast")
+    d, _ = run(studio, H + "create_character", {"voice": "clara", "image": {"url": "https://x/y.png"}})
+    assert d == "allow" and ledger_rows(studio) == []
+
+
+def test_settings_matcher_covers_hosted_server():
+    import re
+    m = json.loads((REPO / ".claude" / "settings.json").read_text())["hooks"]["PreToolUse"][0]["matcher"]
+    for name in ("mcp__Runway_MCP__generate_video", "mcp__runway__runway_generateVideo",
+                 "mcp__runway-dev__get_task", "mcp__runway-dev-mcp__x", "Bash"):
+        assert re.search(m, name), name
+    for name in ("mcp__claude-code-remote__list_repos", "Read", "mcp__Google_Drive__search_files"):
+        assert not re.search(m, name), name

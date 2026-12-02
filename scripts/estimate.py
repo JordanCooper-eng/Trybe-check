@@ -44,7 +44,7 @@ def estimate_plan(plan: dict, pricing: dict) -> dict:
             if s.get("final_model"):
                 c += add("final", s["final_model"], {"duration": dur, "audio": s.get("audio", False)}, final_takes)
         if s.get("lipsync") == "runway_avatar":
-            c += add("lipsync", "gwm1_avatars", {"duration": dur}, final_takes)
+            c += add("lipsync", "runway-talking-video", {"text": s.get("dialogue") or "x" * int(dur * 15)}, final_takes)
         if s.get("dialogue") and s.get("lipsync") not in ("native_audio",):
             c += add("voice", voice_model, {"text": s["dialogue"]}, 2)
         item["credits"] = round(c, 1)

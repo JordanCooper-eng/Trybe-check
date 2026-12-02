@@ -59,8 +59,9 @@ def guard_bash(command: str, pricing: dict) -> None:
 def main() -> None:
     global EstimateError, check_caps, estimate_credits, extract_params, resolve_model, totals
     global LEDGER_COLUMNS, append_csv, load_yaml, read_csv
+    global model_spec
     from budget_core import (EstimateError, check_caps, estimate_credits,
-                             extract_params, resolve_model, totals)
+                             extract_params, model_spec, resolve_model, totals)
     from common import LEDGER_COLUMNS, append_csv, load_yaml, read_csv
     raw = sys.stdin.read()
     payload = json.loads(raw)
@@ -73,9 +74,19 @@ def main() -> None:
         guard_bash(str(tool_input.get("command", "")), pricing)
 
     server, tool = short_name(tool_name)
+    if tool in (pricing.get("readonly_tools") or []):
+        sys.exit(0)  # read-only: never blocked, never logged
     for pat in pricing.get("readonly_tool_patterns", []) or []:
         if re.search(pat, tool, re.I):
             sys.exit(0)  # read-only: never blocked, never logged
+
+    # Hosted Runway MCP (and any Runway server except the legacy `runway` name): allowlist only.
+    priced = pricing.get("priced_tools") or {}
+    legacy = server in ("runway", "runway-dev-mcp")
+    free_cast = tool in (pricing.get("free_tools_require_cast_job") or [])
+    if not legacy and tool not in priced and not free_cast:
+        block(f"Runway tool '{tool}' is not on the priced_tools allowlist in config/pricing.yaml, so its "
+              "cost can't be controlled. Ask Max before adding it.")
 
     budget = load_yaml(ROOT / "config" / "budget.yaml")
     ledger_path = ROOT / "data" / "ledger.csv"
@@ -91,13 +102,27 @@ def main() -> None:
     if not brand or not ad_id:
         block("active_job.json is missing brand or ad_id.")
 
+    if free_cast:
+        if kind != "cast" or not (ROOT / "cast" / ad_id).exists():
+            block(f"'{tool}' saves a character to Max's Runway account. Set an active cast job for an "
+                  "approved character first (set-active --kind cast --ad-id char-...).")
+        sys.exit(0)  # free per Runway: nothing to log
+
     params = extract_params(tool_input)
     try:
-        model = resolve_model(tool, params, pricing)
+        rule = priced.get(tool) or {}
+        if rule.get("force_model"):
+            model = rule["default_model"]
+        elif params.get("model"):
+            model = str(params["model"])
+        elif rule.get("default_model"):
+            model = rule["default_model"]
+        else:
+            model = resolve_model(tool, params, pricing)
         credits = estimate_credits(model, params, pricing)
     except EstimateError as e:
         block(str(e))
-    spec = pricing["models"][model]
+    spec = model_spec(model, pricing)
 
     # Pipeline-stage gate: only generate for ads Max has approved.
     if kind == "ad":

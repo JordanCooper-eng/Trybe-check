@@ -10,6 +10,7 @@
 # !! Until then, treat every estimate as provisional.
 #
 # A model missing here, or with rate: null, is BLOCKED by the guard (fails closed).
+# Hosted-MCP model ids live under `hosted_models` below; both maps are searched.
 
 usd_per_credit: 0.01        # Max plan $95 / 9,500 credits = $0.0100 per credit (API is also $0.01)
 default_takes_per_keeper: 3 # assume 2-4 takes; estimate.py uses this unless a shot overrides it
@@ -41,13 +42,78 @@ models:
   eleven_ttv_v3:              {media: audio, unit: call, rate: null, verified: "NO - price not found"}
   eleven_multilingual_ttv_v2: {media: audio, unit: call, rate: null, verified: "NO - price not found"}
 
-# Hosted-MCP tool names aren't documented. After connecting, run `/mcp` to list the real tool
-# names, then fix these patterns. They are matched against the tool name after `mcp__<server>__`.
+# ---------------------------------------------------------------------------------------------
+# HOSTED RUNWAY MCP (server "Runway_MCP", mcp.runwayml.com) -- the connector Max actually uses.
+# Rates are Runway plan credits, taken from the hosted tools' own descriptions on 2026-12-02
+# (verified: hosted-tool-docs-2026-12-02) unless noted. `rates` is keyed by `resolution`/`imageSize`;
+# no value -> default_resolution; a value not in the map -> the HIGHEST rate (fails expensive).
+# Video tools default to 10 s when no duration is passed (veo-3.1: 8 s), so default_duration matches.
+# ---------------------------------------------------------------------------------------------
+hosted_models:
+  # images
+  nano-banana-pro:   {media: image, unit: image, rate: 20, rates: {1k: 20, 2k: 20, 4k: 40}, default_resolution: 1k, verified: "observed 2026-12-02: 8 images = 160 plan credits; 4K assumed 2x", note: "photoreal + character consistency; Juno refs"}
+  nano-banana-2.1:   {media: image, unit: image, rate: 6, rates: {1k: 4, 2k: 6, 4k: 12}, default_resolution: 1k, verified: hosted-tool-docs-2026-12-02}
+  nano-banana-2-lite: {media: image, unit: image, rate: 4, verified: "NO - conservative (described as cheapest Gemini)"}
+  gen-4:             {media: image, unit: image, rate: 8, verified: api-docs-2026-12-02, note: "= API gen4_image 1080p"}
+  gen-4-image-turbo: {media: image, unit: image, rate: 2, verified: api-docs-2026-12-02, note: "needs 1-3 reference images"}
+  seedream-5.5:      {media: image, unit: image, rate: 4, rates: {1k: 2, 1.5k: 2, 2k: 4, 4k: 8}, default_resolution: 2k, verified: hosted-tool-docs-2026-12-02, note: "+0.8 cr per reference image (not modelled; small)"}
+  flux-2-klein:      {media: image, unit: image, rate: 2, rates: {1k: 1, 2k: 2}, default_resolution: 1k, verified: hosted-tool-docs-2026-12-02}
+  # video (credits per second of output)
+  gen-4.5:           {media: video, unit: second, rate: 12, default_duration: 10, verified: api-docs-2026-12-02}
+  gen-4-turbo:       {media: video, unit: second, rate: 5,  default_duration: 10, verified: api-docs-2026-12-02, note: "image-to-video only; draft model"}
+  gen-4-video:       {media: video, unit: second, rate: 12, default_duration: 10, verified: hosted-tool-docs-2026-12-02}
+  seedance-2.5:      {media: video, unit: second, rate: 30, rates: {480p: 20, 720p: 30, 1080p: 68, 4k: 110}, default_resolution: 720p, default_duration: 10, verified: hosted-tool-docs-2026-12-02, note: "draft:true = 480p rate; input-video seconds extra (v2v not modelled -> keep v2v off)"}
+  seedance-2.5-flash: {media: video, unit: second, rate: 20, rates: {480p: 13, 720p: 20}, default_resolution: 720p, default_duration: 10, verified: hosted-tool-docs-2026-12-02}
+  kling-4:           {media: video, unit: second, rate: 15.7, rates: {720p: 15.7, 1080p: 23.5}, default_resolution: 720p, default_duration: 10, verified: hosted-tool-docs-2026-12-02}
+  kling-4-flash:     {media: video, unit: second, rate: 9.4, default_duration: 10, verified: hosted-tool-docs-2026-12-02}
+  veo-3.1:           {media: video, unit: second, rate: 40, default_duration: 8, verified: "NO - API rate with audio (20 silent / 40 audio) used as a ceiling"}
+  grok-imagine-1.5-lite: {media: video, unit: second, rate: 3, rates: {480p: 2, 720p: 3, 1080p: 14}, default_resolution: 720p, default_duration: 10, verified: hosted-tool-docs-2026-12-02, note: "+1 cr for a startFrame"}
+  minimax-h3-lite:   {media: video, unit: second, rate: 4, rates: {480p: 3, 768p: 4, 720p: 4}, default_resolution: 768p, default_duration: 10, verified: hosted-tool-docs-2026-12-02}
+  gemini-omni-1.2-flash: {media: video, unit: second, rate: 7, rates: {360p: 2, 720p: 7, 1080p: 10, 4k: 21}, default_resolution: 720p, default_duration: 10, verified: hosted-tool-docs-2026-12-02}
+  ltx-2.5-fast:      {media: video, unit: second, rate: 9, rates: {720p: 9, 1080p: 13, 1440p: 19, 2k: 19, 2160p: 30, 4k: 30}, default_resolution: 720p, default_duration: 10, min: 26, verified: hosted-tool-docs-2026-12-02}
+  ltx-2.5-pro:       {media: video, unit: second, rate: 12, rates: {720p: 12, 1080p: 17}, default_resolution: 720p, default_duration: 10, min: 34, verified: hosted-tool-docs-2026-12-02}
+  act-two:           {media: video, unit: second, rate: 5, min: 15, verified: hosted-tool-docs-2026-12-02, note: "needs a driving video of a real person acting -> we don't use it"}
+  # Deliberately NOT priced (blocked until verified): kling-o3-pro, kling-o3-standard, kling-3-*, seedance-2*, wan3*, hailuo-3,
+  # h3-max, grok-imagine-1.5, gemini-omni-flash/1.1, flux-3-video, all 4K-only Kling models.
+  # speech (generate_speech)
+  eleven_v4:         {media: audio, unit: chars, rate: 5, per: 1000, min: 1, verified: hosted-tool-docs-2026-12-02, note: "2.2/1000 promo ended Oct 12 2026"}
+  eleven_v4_turbo:   {media: audio, unit: chars, rate: 3, per: 1000, min: 1, verified: hosted-tool-docs-2026-12-02}
+  eleven_v3:         {media: audio, unit: chars, rate: 1, per: 50, min: 1, verified: hosted-tool-docs-2026-12-02}
+  eleven_multilingual_v2: {media: audio, unit: chars, rate: 1, per: 50, min: 1, verified: hosted-tool-docs-2026-12-02}
+  fish-s2.1-pro:     {media: audio, unit: chars, rate: 1, per: 250, min: 1, verified: hosted-tool-docs-2026-12-02}
+  cartesia-sonic-3.6: {media: audio, unit: chars, rate: 3.7, per: 1000, min: 1, verified: hosted-tool-docs-2026-12-02}
+  gemini-3.8-flash-tts: {media: audio, unit: chars, rate: 1.5, per: 1000, min: 1, verified: hosted-tool-docs-2026-12-02}
+  seed-audio-1.0:    {media: audio, unit: call, rate: 30, verified: "hosted-tool-docs-2026-12-02 (max of 5-30 range)"}
+  # talking video (generate_talking_video): ~1 cr / 3 s video + ~1 cr / 50 chars voice.
+  # At ~15 spoken chars/s that is ~1 cr / 45 chars of video; priced as 2 cr per 50 chars (rounded up).
+  runway-talking-video: {media: video, unit: chars, rate: 2, per: 50, min: 2, verified: "hosted-tool-docs-2026-12-02 (derived)", note: "script required; audio-clip input is blocked (no text to price)"}
+
+# Only these hosted tools may spend credits. Every other non-read-only Runway tool is BLOCKED
+# (create_ad, generate_multishot_video, generate_product_marketing_video, run_workflow, edit_video,
+#  upscale_*, music, sound effects, 3D, deletes...). Ask Max before adding one.
+priced_tools:
+  generate_image:         {default_model: nano-banana-pro}
+  generate_video:         {default_model: seedance-2.5}
+  generate_speech:        {default_model: eleven_v4}
+  generate_talking_video: {default_model: runway-talking-video, force_model: true}
+
+# Free hosted tools (no credits) that are still allowed. create_character is free per Runway, but it
+# saves a face to Max's account, so the guard still requires an active `cast` job for an approved character.
+free_tools_require_cast_job: [create_character]
+
+# Read-only tools: never blocked, never logged. Exact names first, then patterns.
+readonly_tools: [whoami, list_workspaces, list_characters, list_recent, list_brand_kits, get_brand_kit,
+  get_task, get_skill, show_plans_and_credits, show_agent_run, get_agent_run, list_workflows, get_workflow,
+  search_voices, validate_workflow_graph, view_3d_model, init_upload, complete_upload, cancel_agent_run,
+  feedback, send_moderation_feedback,
+  get_credit_balance, list_models, list_projects, list_avatars, get_avatar, get_task_routing,
+  list_model_routers, get_model_router, list_avatar_knowledge_documents, get_avatar_knowledge_document,
+  get_workflows_setup_guide]
 readonly_tool_patterns:
-  - '^(runway_)?(get|list|describe|search|whoami|cancel|delete|status|check)'
+  - '^(runway_)?(get|list|describe|search|whoami|status|check)'
   - '(balance|credits?_?balance|task_?status|get_?task|setup_?guide|usage)$'
 
-# When a generation tool doesn't pass a model, assume this one (choose the pricier one when unsure).
+# Legacy (API-style tool names). Used only for tools not in priced_tools.
 tool_defaults:
   - {tool_pattern: '(generate|create).*video|video', model: gen4.5}
   - {tool_pattern: '(generate|create).*image|image', model: gen4_image}

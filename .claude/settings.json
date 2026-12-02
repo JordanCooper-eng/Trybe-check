@@ -16,7 +16,7 @@
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "^(mcp__runway__.*|mcp__runway-dev-mcp__.*|Bash)$",
+        "matcher": "^(mcp__[^_]*[Rr]unway[A-Za-z0-9_-]*__.*|Bash)$",
         "hooks": [
           {
             "type": "command",

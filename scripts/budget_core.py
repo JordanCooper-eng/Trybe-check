@@ -22,6 +22,8 @@ PARAM_KEYS = {
     "count": ("numImages", "num_images", "n", "count", "numOutputs", "num_outputs"),
     "text": ("text", "promptText", "script", "speechText", "input_text"),
     "audio": ("audio", "withAudio", "generateAudio", "generate_audio"),
+    "resolution": ("resolution", "imageSize"),
+    "draft": ("draft",),
 }
 
 
@@ -62,13 +64,40 @@ def resolve_model(tool_short: str, params: dict, pricing: dict) -> str:
         "rule in config/pricing.yaml or pass a model explicitly.")
 
 
+def model_spec(model: str, pricing: dict) -> dict | None:
+    """Look a model up in `models` (API names) then `hosted_models` (hosted Runway MCP ids)."""
+    for table in ("models", "hosted_models"):
+        spec = (pricing.get(table) or {}).get(model)
+        if spec is not None:
+            return spec
+    return None
+
+
+def _rate(spec: dict, params: dict):
+    """Per-unit rate, resolution-aware. Unknown resolution -> highest rate (fail expensive)."""
+    rates = spec.get("rates")
+    if not rates:
+        return spec.get("rate")
+    res = params.get("resolution")
+    if str(params.get("draft")).lower() == "true" and "480p" in rates:
+        res = "480p"
+    if res in (None, ""):
+        res = spec.get("default_resolution")
+    if res in (None, ""):
+        return max(float(v) for v in rates.values())
+    key = str(res).lower()
+    if key in {str(k).lower(): None for k in rates}:
+        return float({str(k).lower(): v for k, v in rates.items()}[key])
+    return max(float(v) for v in rates.values())
+
+
 def estimate_credits(model: str, params: dict, pricing: dict) -> float:
-    spec = (pricing.get("models") or {}).get(model)
+    spec = model_spec(model, pricing)
     if spec is None:
         raise EstimateError(f"Model '{model}' isn't in config/pricing.yaml, so its cost is unknown.")
-    rate = spec.get("rate")
-    if rate is None:
+    if spec.get("rate") is None:
         raise EstimateError(f"Price for '{model}' is unverified (rate: null). Verify it and update pricing.yaml.")
+    rate = _rate(spec, params)
     unit = spec.get("unit")
     if unit == "second":
         dur = params.get("duration") or spec.get("default_duration")
