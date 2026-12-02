@@ -1,0 +1,3 @@
+SIMULATED SHOT s1b
+character_dialogue
+3.1s

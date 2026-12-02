@@ -1,0 +1,48 @@
+# Opportunity scoring rubric (0-100), applied by business-manager via scripts/score.py.
+# AI acceptance is a GATE, not a weight: ai_ok=no -> disqualified (score 0), ai_ok=pending ->
+# scored, but the row can only be shortlisted for outreach, never for creative.
+
+gate:
+  ai_ok:
+    "yes": pass            # keys quoted: bare yes/no parse as booleans in YAML
+    "pending": outreach_only
+    "no": disqualify
+
+# Weights sum to 100. Each factor maps an input to 0.0-1.0, then gets multiplied by its weight.
+factors:
+  payout_model:          # Max: mix from day one, so commission-only isn't punished hard
+    weight: 15
+    map: {flat: 1.0, hybrid: 1.0, retainer: 1.0, commission: 0.65, unknown: 0.4}
+  commission_value:      # commission_rate x est_aov_usd, $ per attributed order (flat-fee programs use flat_fee_usd)
+    weight: 15
+    scale: {"0": 0.0, "3": 0.3, "8": 0.6, "15": 0.85, "25": 1.0}   # $ -> score, linear between points
+  ad_spend_evidence:     # Meta Ad Library: active ads, recent launches, already runs AI or animated creative
+    weight: 15
+    map: {strong: 1.0, some: 0.6, none: 0.15, unknown: 0.3}
+    bonus_if_runs_ai_or_animated: 0.15   # added, capped at 1.0
+  packshot_quality:      # we can't film the product, so we depend on brand images
+    weight: 15
+    map: {excellent: 1.0, good: 0.75, poor: 0.3, none: 0.0, unknown: 0.3}
+  category_fit:          # how well the category suits AI formats
+    weight: 15
+    map:
+      apps_software: 1.0
+      gadgets_tech: 0.9
+      home_lifestyle: 0.85
+      food_beverage: 0.7
+      pets: 0.7
+      beauty_cosmetics: 0.35
+      skincare: 0.2
+      apparel_fit: 0.2
+      supplements_health: 0.1
+      other: 0.5
+  compliance_risk:       # inverse: low risk scores high
+    weight: 15
+    map: {low: 1.0, medium: 0.55, high: 0.1}
+  est_generation_cost:   # inverse, est_gen_cost_usd for a 3-hook ad
+    weight: 10
+    scale: {"0": 1.0, "8": 0.9, "15": 0.6, "25": 0.2, "40": 0.0}
+
+shortlist:
+  min_score: 55
+  max_items: 8

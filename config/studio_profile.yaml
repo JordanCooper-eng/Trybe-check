@@ -1,0 +1,41 @@
+# Studio profile, from Max's setup answers (2026-12-02).
+owner: Max
+role_on_camera: none            # Max never appears or films. Every person on screen is an AI character.
+hours_per_week: 5               # review, approval and in-app uploads
+target_ads_per_week: 3          # bottom of the 3-5 range, to fit 5 hrs/week. Each ad = 3 hook variants.
+
+categories:
+  target: [apps_software, gadgets_tech, home_lifestyle, food_beverage]
+  # Max named no categories to avoid. These defaults come from Section 2 risk rules; change them if you like.
+  avoid_by_default: [supplements_health, weight_loss, skincare_results, apparel_fit, finance, alcohol,
+                     cannabis_cbd, gambling, tobacco_vape, political_social_issue]
+  food_beverage_notes: "AI can't show taste or real eating. Use cinematic product-hero spots, skits and recipe explainers built on real packshots. Never show a character 'tasting and loving it' as a real reaction."
+
+program_preference: mix          # take commission-only bets from day one when AOV x rate and ad-spend evidence are strong
+
+visual_style:
+  mode: test_both                # run photoreal and stylized/animated side by side, then let data decide
+  split: {photoreal: 0.5, stylized: 0.5}
+  photoreal_note: "Meta auto-labels photorealistic AI people ('AI info'). Our on-screen disclosure is required anyway."
+
+tools:
+  runway: {access: hosted_mcp, plan: Max, server_name: runway, url: "https://mcp.runwayml.com/mcp"}
+  other_paid_tools: []           # Max pays for no other tools. Propose additions with cost and terms first.
+  local: [ffmpeg, ffprobe, espeak-ng (test TTS only), tesseract (disclosure OCR), faster-whisper (captions)]
+
+brand_voice:
+  disclosure_line_default: "AI-generated characters"
+  disclosure_line_dramatization: "Dramatization. AI-generated."
+  caption_disclosure: "Made with AI-generated characters."
+  tone: "clear, upbeat, specific, no hype; never fake customer voice"
+
+export:
+  width: 1080
+  height: 1920
+  fps: 30
+  vcodec: libx264
+  acodec: aac
+  loudness_lufs: -14
+  length_s: {min: 15, max: 45}
+  # Meta Reels 9:16 safe zone (third-party guides citing Meta's Ads Guide, Dec 2026; not checked against Meta's own pages)
+  safe_zone_px: {top: 269, bottom: 672, sides: 65}

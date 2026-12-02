@@ -1,0 +1,2 @@
+date,category,brand,ad_id,shot_id,model,credits,usd,note,status
+2026-12-02,runway_credits,nimbara,nimbara-001,s5,eleven_v4,1.00,0.01,auto-estimate by budget_guard; tool=runway/text_to_speech; VOID: DRY RUN: call never made,void

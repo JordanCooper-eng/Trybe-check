@@ -1,0 +1,44 @@
+# AI character roster (casting-director maintains). Status: proposed -> brief_approved -> refs_ready -> approved -> retired
+# assignments: one character per brand per category (rule 6).
+# STARTER ROSTER PROPOSAL (from the dry run): nothing generated yet. Max approves via /cast. All characters are original, adult and synthetic.
+characters:
+  - id: char-juno
+    name: Juno Okafor-Reyes
+    style: photoreal
+    persona: "Calm, organized workspace-and-productivity explainer, early 30s"
+    voice_description: "warm, clear mid-range female voice, relaxed pace, light smile in the tone, neutral American accent"
+    categories: [home_lifestyle, apps_software]
+    assignments: []
+    status: brief_approved    # Max approved the character brief 2026-12-02; refs + voice not yet created
+  - id: char-puff
+    name: Puff
+    style: stylized
+    persona: "Small round cloud mascot, curious and a bit dramatic, reacts with big expressions (no speech or a few words)"
+    voice_description: "playful, slightly high, soft cartoon voice with gentle breathy texture, short exclamations"
+    categories: [home_lifestyle, food_beverage]
+    assignments: []
+    status: proposed
+  - id: char-dev
+    name: Dev Malhotra
+    style: photoreal
+    persona: "Upbeat gadget explainer, late 20s, quick and witty"
+    voice_description: "energetic tenor male voice, crisp diction, fast but clear, friendly"
+    categories: [gadgets_tech, apps_software]
+    assignments: []
+    status: proposed
+  - id: char-rosa
+    name: Rosa Lindqvist
+    style: photoreal
+    persona: "Warm home-cook storyteller, mid 50s, unhurried and funny"
+    voice_description: "rich alto female voice, slow and cozy pace, subtle laugh in delivery"
+    categories: [food_beverage, home_lifestyle]
+    assignments: []
+    status: proposed
+  - id: char-bolt
+    name: Bolt
+    style: stylized
+    persona: "3D-animated retro robot sidekick for tech and app explainers"
+    voice_description: "light synthetic-tinged baritone, deadpan comic timing, not resembling any known character"
+    categories: [gadgets_tech, apps_software]
+    assignments: []
+    status: proposed

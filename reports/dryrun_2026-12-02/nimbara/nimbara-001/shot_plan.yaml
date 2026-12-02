@@ -1,0 +1,86 @@
+# [FICTIONAL - DRY RUN] creative-director output for nimbara-001 (concept c1)
+ad_id: nimbara-001
+brand: nimbara
+concept: c1
+format: problem_solution
+style: mixed            # photoreal presenter (Juno) + stylized mascot (Puff): A/B within brand later
+length_target_s: 20
+characters: [char-juno, char-puff]
+voice_model: eleven_v4
+disclosure: {text: "AI-generated characters", end: full}
+music: null
+bg_hex: EFEAE2
+shots:
+  # ---- hook variants (only one plays per export) ----
+  - id: s1a
+    hook: h1
+    type: broll_scene
+    duration: 3
+    still_model: gen4_image_turbo
+    draft_model: gen4_turbo
+    final_model: gen4.5
+    takes: 3
+    prompt: "Stylized soft clay cloud mascot (char-puff refs) slowly deflating on a bare, sunlit wooden desk, comedic slump, static camera, warm light, no text"
+    refs: [cast/char-puff/refs/front.png]
+    caption: "Your desk could use a little cloud."
+    onscreen_text: "Your desk needs a cloud"
+  - id: s1b
+    hook: h2
+    type: character_dialogue
+    duration: 3
+    still_model: gen4_image_turbo
+    draft_model: gen4_turbo
+    final_model: gen4.5
+    takes: 3
+    prompt: "Juno (char-juno refs) at a plant-filled home-office desk, front-facing medium close-up, gentle head tilt, soft window light, no text"
+    refs: [cast/char-juno/refs/front.png]
+    dialogue: "Meet the tiny cloud that lives on your desk."
+    voice: char-juno
+    lipsync: runway_avatar
+  - id: s1c
+    hook: h3
+    type: product_hero
+    source: packshot_local
+    duration: 3
+    refs: [assets/nimbara/packshot_cloudlet.png]
+    caption: "Whisper-quiet. Up to 12 hours per fill."
+    onscreen_text: "Quiet. 12-hour fill."
+  # ---- shared body ----
+  - id: s2
+    type: product_hero
+    source: packshot_local
+    duration: 3
+    refs: [assets/nimbara/packshot_cloudlet.png]
+    dialogue: "It runs up to 12 hours on one fill."
+    voice: char-juno
+  - id: s3
+    type: character_dialogue
+    duration: 4
+    still_model: gen4_image_turbo
+    draft_model: gen4_turbo
+    final_model: gen4.5
+    takes: 3
+    prompt: "Juno (char-juno refs) at the same desk, front-facing, relaxed smile, slight lean in, no product in hands, no text"
+    refs: [cast/char-juno/refs/front.png]
+    dialogue: "It's whisper-quiet, under 28 decibels, so it won't break your focus."
+    voice: char-juno
+    lipsync: runway_avatar
+  - id: s4
+    type: broll_scene
+    duration: 3
+    still_model: gen4_image_turbo
+    draft_model: gen4_turbo
+    final_model: gen4_turbo     # B-roll: turbo is good enough
+    takes: 2
+    prompt: "Stylized clay cloud mascot (char-puff refs) puffing back up happily and floating beside an empty desk corner, gentle bob, no text, no product"
+    refs: [cast/char-puff/refs/front.png]
+    dialogue: "And it shuts off by itself when the tank is empty."
+    voice: char-juno
+  - id: s5
+    type: product_hero
+    source: packshot_local
+    duration: 3
+    refs: [assets/nimbara/packshot_cloudlet.png]
+    dialogue: "Tap to grab yours. Shop Cloudlet."
+    voice: char-juno
+    onscreen_text: "Shop Cloudlet"

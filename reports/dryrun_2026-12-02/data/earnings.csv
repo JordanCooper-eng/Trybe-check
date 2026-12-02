@@ -1,0 +1,2 @@
+date,payer,brand,ad_id,program_type,type,amount_usd,source_file,note
+2026-12-02,Trybe (Stripe Connect),nimbara,nimbara-001,hybrid,flat,40.00,inbox/earnings_export_fake.csv,DRY RUN fictional

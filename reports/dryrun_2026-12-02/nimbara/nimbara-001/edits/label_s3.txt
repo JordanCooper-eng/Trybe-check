@@ -1,0 +1,3 @@
+SIMULATED SHOT s3
+character_dialogue
+5.3s

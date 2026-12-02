@@ -1,0 +1,3 @@
+SIMULATED SHOT s1a
+broll_scene
+3.0s

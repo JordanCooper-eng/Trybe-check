@@ -1,0 +1,18 @@
+.env
+.env.*
+!.env.example
+data/active_job.json
+__pycache__/
+*.pyc
+.pytest_cache/
+# large media: keep locally, don't commit
+deliverables/**/shots/
+deliverables/**/audio/
+deliverables/**/edits/
+deliverables/**/final/
+deliverables/**/storyboard/
+deliverables/**/frames/
+*.mp4
+*.mov
+*.wav
+*.tar.gz

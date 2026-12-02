@@ -1,0 +1,205 @@
+{
+  "shots": [
+    {
+      "shot": "s1a",
+      "type": "broll_scene",
+      "duration": 3.0,
+      "parts": [
+        {
+          "stage": "still",
+          "model": "gen4_image_turbo",
+          "x": 2,
+          "credits": 4.0
+        },
+        {
+          "stage": "draft",
+          "model": "gen4_turbo",
+          "x": 3,
+          "credits": 45.0
+        },
+        {
+          "stage": "final",
+          "model": "gen4.5",
+          "x": 2,
+          "credits": 72.0
+        }
+      ],
+      "credits": 121.0
+    },
+    {
+      "shot": "s1b",
+      "type": "character_dialogue",
+      "duration": 3.0,
+      "parts": [
+        {
+          "stage": "still",
+          "model": "gen4_image_turbo",
+          "x": 2,
+          "credits": 4.0
+        },
+        {
+          "stage": "draft",
+          "model": "gen4_turbo",
+          "x": 3,
+          "credits": 45.0
+        },
+        {
+          "stage": "final",
+          "model": "gen4.5",
+          "x": 2,
+          "credits": 72.0
+        },
+        {
+          "stage": "lipsync",
+          "model": "gwm1_avatars",
+          "x": 2,
+          "credits": 4.0
+        },
+        {
+          "stage": "voice",
+          "model": "eleven_v4",
+          "x": 2,
+          "credits": 2.0
+        }
+      ],
+      "credits": 127.0
+    },
+    {
+      "shot": "s1c",
+      "type": "product_hero",
+      "duration": 3.0,
+      "parts": [
+        {
+          "stage": "local",
+          "model": "ffmpeg",
+          "x": 1,
+          "credits": 0
+        }
+      ],
+      "credits": 0.0
+    },
+    {
+      "shot": "s2",
+      "type": "product_hero",
+      "duration": 3.0,
+      "parts": [
+        {
+          "stage": "local",
+          "model": "ffmpeg",
+          "x": 1,
+          "credits": 0
+        },
+        {
+          "stage": "voice",
+          "model": "eleven_v4",
+          "x": 2,
+          "credits": 2.0
+        }
+      ],
+      "credits": 2.0
+    },
+    {
+      "shot": "s3",
+      "type": "character_dialogue",
+      "duration": 4.0,
+      "parts": [
+        {
+          "stage": "still",
+          "model": "gen4_image_turbo",
+          "x": 2,
+          "credits": 4.0
+        },
+        {
+          "stage": "draft",
+          "model": "gen4_turbo",
+          "x": 3,
+          "credits": 60.0
+        },
+        {
+          "stage": "final",
+          "model": "gen4.5",
+          "x": 2,
+          "credits": 96.0
+        },
+        {
+          "stage": "lipsync",
+          "model": "gwm1_avatars",
+          "x": 2,
+          "credits": 4.0
+        },
+        {
+          "stage": "voice",
+          "model": "eleven_v4",
+          "x": 2,
+          "credits": 2.0
+        }
+      ],
+      "credits": 166.0
+    },
+    {
+      "shot": "s4",
+      "type": "broll_scene",
+      "duration": 3.0,
+      "parts": [
+        {
+          "stage": "still",
+          "model": "gen4_image_turbo",
+          "x": 2,
+          "credits": 4.0
+        },
+        {
+          "stage": "draft",
+          "model": "gen4_turbo",
+          "x": 2,
+          "credits": 30.0
+        },
+        {
+          "stage": "final",
+          "model": "gen4_turbo",
+          "x": 2,
+          "credits": 30.0
+        },
+        {
+          "stage": "voice",
+          "model": "eleven_v4",
+          "x": 2,
+          "credits": 2.0
+        }
+      ],
+      "credits": 66.0
+    },
+    {
+      "shot": "s5",
+      "type": "product_hero",
+      "duration": 3.0,
+      "parts": [
+        {
+          "stage": "local",
+          "model": "ffmpeg",
+          "x": 1,
+          "credits": 0
+        },
+        {
+          "stage": "voice",
+          "model": "eleven_v4",
+          "x": 2,
+          "credits": 2.0
+        }
+      ],
+      "credits": 2.0
+    }
+  ],
+  "total_credits": 484.0,
+  "usd": 4.84,
+  "ad_spent_usd": 0.0,
+  "monthly_credits_left": 9500.0,
+  "checks": {
+    "per_ad_cap_ok": true,
+    "monthly_credits_ok": true,
+    "per_brand_ok": true,
+    "storyboard_required": false,
+    "reserve_hit": false
+  },
+  "date": "2026-12-02",
+  "provisional": true
+}

@@ -1,0 +1,29 @@
+# Budget caps, from Max's setup answers (2026-12-02). Enforced by .claude/hooks/budget_guard.py.
+#
+# How money is counted:
+#   - Cash cap: subscriptions, top-ups, stock, other tools. Runway Max ($95) counts here, leaving
+#     ~$55/month for everything else.
+#   - Credit cap: Runway plan credits (9,500/month on Max). Each credit's consumption value
+#     ($0.01) is what the per-ad and per-brand caps measure.
+
+monthly_cap_usd: 150          # total cash per calendar month, subscription included
+monthly_credit_cap: 9500      # Runway Max plan allotment
+per_ad_cap_usd: 25            # = 2,500 credits per ad (all 3 hook variants + retakes)
+per_brand_cap_usd: 60         # per brand per month. Max didn't specify this one: a default, change it freely
+per_character_cap_usd: 10     # reference sheet + voice for one new character (= 1,000 credits)
+storyboard_threshold_usd: 10  # ads estimated above this need an approved storyboard contact sheet before any video
+reserve_pct: 0.80             # at 80% of credits or cash...
+at_reserve: ask               # ...ask Max before each further paid call (ask | pause)
+
+subscriptions:
+  - {name: "Runway Max", usd_per_month: 95, credits_per_month: 9500, billing_day: 1, mcp: hosted}
+
+# Pipeline statuses in which paid generation is allowed for an ad (Max has approved the plan).
+generation_allowed_statuses: [MAX_APPROVED_PLAN, STORYBOARDED, GENERATING, REVISION_REQUESTED]
+
+kill_rules:
+  brand_no_earnings_days: 21      # 2+ approved ads and $0 earned after this many days -> flag
+  brand_min_approved: 2
+  reject_rate_threshold: 0.50     # format/character rejection rate above this...
+  reject_min_submissions: 5       # ...across at least this many submissions -> flag
+  max_takes_per_keeper: 4         # shot types above this -> redesign

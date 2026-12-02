@@ -1,0 +1,62 @@
+# Credit pricing used by .claude/hooks/budget_guard.py and scripts/estimate.py.
+#
+# VERIFICATION STATUS: every rate marked `verified: api-docs-2026-12-02` was checked against the live
+# page https://docs.dev.runwayml.com/guides/pricing/ on 2026-12-02 (Runway *API* rates, $0.01/credit).
+#
+# !! You are on the Runway MAX SUBSCRIPTION via the hosted MCP (mcp.runwayml.com). The hosted MCP
+# !! bills plan credits in "Credits Mode", and in-app credit rates per model MAY DIFFER from the API
+# !! rates here. Before the first real generation, open Runway's in-app cost display for each model
+# !! you'll use, compare it with the rates below, and update `rate` and `verified`.
+# !! Until then, treat every estimate as provisional.
+#
+# A model missing here, or with rate: null, is BLOCKED by the guard (fails closed).
+
+usd_per_credit: 0.01        # Max plan $95 / 9,500 credits = $0.0100 per credit (API is also $0.01)
+default_takes_per_keeper: 3 # assume 2-4 takes; estimate.py uses this unless a shot overrides it
+
+models:
+  # ---- video ----
+  gen4_turbo:        {media: video, unit: second, rate: 5,  verified: api-docs-2026-12-02,     note: "image-to-video only; draft model"}
+  gen4.5:            {media: video, unit: second, rate: 12, verified: api-docs-2026-12-02,     note: "t2v + i2v, duration 2-10s; final model"}
+  aleph2:            {media: video, unit: second, rate: 28, min: 56, verified: api-docs-2026-12-02, note: "video-to-video edits; +5-20 cr/s for non-mp4 output"}
+  veo3.1:            {media: video, unit: second, rate: 20, audio_rate: 40, verified: api-docs-2026-12-02, note: "duration 4/6/8; native audio incl. dialogue; guard assumes audio ON unless audio:false"}
+  veo3.1_fast:       {media: video, unit: second, rate: 10, audio_rate: 15, verified: api-docs-2026-12-02, note: "duration 4/6/8; cheap native-audio option for short lines"}
+  seedance2:         {media: video, unit: second, rate: 40, min: 56, verified: api-docs-2026-12-02, note: "1080p rate (480p 14, 720p 30)"}
+  act_two:           {media: video, unit: second, rate: 5, min: 15, verified: api-docs-2026-12-02, note: "performance transfer; needs a 3-30s driving video, so we rarely use it (Max doesn't film)"}
+  gwm1_avatars:      {media: video, unit: second, rate: 0.3334, text_rate: 1, text_per: 50, min: 2, verified: api-docs-2026-12-02, note: "talking-avatar video = Runway's closest thing to lip-sync"}
+  # ---- images ----
+  gen4_image:        {media: image, unit: image, rate: 8, verified: api-docs-2026-12-02, note: "8 = 1080p (5 = 720p); guard assumes 1080p"}
+  gen4_image_turbo:  {media: image, unit: image, rate: 2, verified: api-docs-2026-12-02, note: "cheap keyframes/storyboards"}
+  magnific_precision_upscaler_v2: {media: image, unit: image, rate: 25, verified: api-docs-2026-12-02, note: "150 above 4096px"}
+  # ---- audio ----
+  eleven_v4:              {media: audio, unit: chars, rate: 5, per: 1000, min: 1, verified: api-docs-2026-12-02}
+  eleven_v3:              {media: audio, unit: chars, rate: 1, per: 50, verified: api-docs-2026-12-02}
+  eleven_multilingual_v2: {media: audio, unit: chars, rate: 1, per: 50, verified: api-docs-2026-12-02}
+  seed_audio:             {media: audio, unit: second, rate: 0.25, min: 5, default_duration: 20, verified: api-docs-2026-12-02}
+  mirelo_sfx_2_0:         {media: audio, unit: second, rate: 2, verified: api-docs-2026-12-02}
+  eleven_v4_turbo:        {media: audio, unit: chars, rate: 3, per: 1000, min: 1, verified: api-docs-2026-12-02}
+  eleven_text_to_sound_v2: {media: audio, unit: second, rate: 1, default_duration: 2, verified: api-docs-2026-12-02, note: "2 credits flat if no duration"}
+  eleven_music_v2_5:      {media: audio, unit: second, rate: 0.3267, min: 1, verified: api-docs-2026-12-02, note: "196 credits / 10 min; generated music, no third-party license issue"}
+  # Voice design from a text prompt (casting). NOT on Runway's pricing page (2026-12-02): blocked until you verify it in-app.
+  eleven_ttv_v3:              {media: audio, unit: call, rate: null, verified: "NO - price not found"}
+  eleven_multilingual_ttv_v2: {media: audio, unit: call, rate: null, verified: "NO - price not found"}
+
+# Hosted-MCP tool names aren't documented. After connecting, run `/mcp` to list the real tool
+# names, then fix these patterns. They are matched against the tool name after `mcp__<server>__`.
+readonly_tool_patterns:
+  - '^(runway_)?(get|list|describe|search|whoami|cancel|delete|status|check)'
+  - '(balance|credits?_?balance|task_?status|get_?task|setup_?guide|usage)$'
+
+# When a generation tool doesn't pass a model, assume this one (choose the pricier one when unsure).
+tool_defaults:
+  - {tool_pattern: '(generate|create).*video|video', model: gen4.5}
+  - {tool_pattern: '(generate|create).*image|image', model: gen4_image}
+  - {tool_pattern: 'speech|tts|voice_?over', model: eleven_v4}
+  - {tool_pattern: 'avatar', model: gwm1_avatars}
+
+# Bash commands matching these are blocked. Paid generation must go through MCP so the guard sees it.
+blocked_bash_patterns:
+  - 'api\.(dev\.)?runwayml\.com'
+  - '(import|from)\s+runwayml'
+  - 'pip3?\s+install\s+.*runwayml'
+  - 'api\.elevenlabs\.io'

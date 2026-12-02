@@ -1,0 +1,169 @@
+{
+  "ad_id": "nimbara-001",
+  "brand": "nimbara",
+  "hook": "h2",
+  "version": 2,
+  "output": "final/nimbara_nimbara-001_h2_v2.mp4",
+  "duration": 18.3,
+  "simulated": true,
+  "shots": [
+    {
+      "id": "s1b",
+      "clip": "clip_s1b_d07c8688a8.mp4"
+    },
+    {
+      "id": "s2",
+      "clip": "clip_s2_992c89e30b.mp4"
+    },
+    {
+      "id": "s3",
+      "clip": "clip_s3_b979b10602.mp4"
+    },
+    {
+      "id": "s4",
+      "clip": "clip_s4_0bfb780809.mp4"
+    },
+    {
+      "id": "s5",
+      "clip": "clip_s5_632b96f708.mp4"
+    }
+  ],
+  "overlays": [
+    {
+      "kind": "caption",
+      "text": "Meet the tiny cloud\nthat",
+      "start": 0.0,
+      "end": 1.53,
+      "y": 1064,
+      "est_h": 172,
+      "est_w": 623
+    },
+    {
+      "kind": "caption",
+      "text": "lives on your desk.",
+      "start": 1.53,
+      "end": 3.07,
+      "y": 1136,
+      "est_h": 100,
+      "est_w": 623
+    },
+    {
+      "kind": "caption",
+      "text": "It runs up to 12",
+      "start": 3.07,
+      "end": 4.58,
+      "y": 1136,
+      "est_h": 100,
+      "est_w": 529
+    },
+    {
+      "kind": "caption",
+      "text": "hours on one fill.",
+      "start": 4.58,
+      "end": 6.1,
+      "y": 1136,
+      "est_h": 100,
+      "est_w": 591
+    },
+    {
+      "kind": "caption",
+      "text": "It's whisper-quiet,\nunder 28 decibels,",
+      "start": 6.1,
+      "end": 7.87,
+      "y": 1064,
+      "est_h": 172,
+      "est_w": 623
+    },
+    {
+      "kind": "caption",
+      "text": "so it won't break your",
+      "start": 7.87,
+      "end": 9.63,
+      "y": 1136,
+      "est_h": 100,
+      "est_w": 717
+    },
+    {
+      "kind": "caption",
+      "text": "focus.",
+      "start": 9.63,
+      "end": 11.4,
+      "y": 1136,
+      "est_h": 100,
+      "est_w": 215
+    },
+    {
+      "kind": "caption",
+      "text": "And it shuts off by",
+      "start": 11.4,
+      "end": 12.6,
+      "y": 1136,
+      "est_h": 100,
+      "est_w": 623
+    },
+    {
+      "kind": "caption",
+      "text": "itself when the tank\nis",
+      "start": 12.6,
+      "end": 13.8,
+      "y": 1064,
+      "est_h": 172,
+      "est_w": 654
+    },
+    {
+      "kind": "caption",
+      "text": "empty.",
+      "start": 13.8,
+      "end": 15.0,
+      "y": 1136,
+      "est_h": 100,
+      "est_w": 215
+    },
+    {
+      "kind": "caption",
+      "text": "Tap to grab yours.\nShop",
+      "start": 15.0,
+      "end": 16.65,
+      "y": 1064,
+      "est_h": 172,
+      "est_w": 591
+    },
+    {
+      "kind": "caption",
+      "text": "Cloudlet.",
+      "start": 16.65,
+      "end": 18.3,
+      "y": 1136,
+      "est_h": 100,
+      "est_w": 309
+    },
+    {
+      "kind": "onscreen_text",
+      "text": "Shop Cloudlet",
+      "start": 15.0,
+      "end": 18.3,
+      "y": 379,
+      "est_h": 80,
+      "est_w": 452
+    },
+    {
+      "kind": "disclosure",
+      "text": "AI-generated characters",
+      "start": 0,
+      "end": 18.3,
+      "y": 290,
+      "est_h": 64,
+      "est_w": 508
+    }
+  ],
+  "frame": {
+    "w": 1080,
+    "h": 1920
+  },
+  "safe_zone_px": {
+    "top": 269,
+    "bottom": 672,
+    "sides": 65
+  },
+  "music": null
+}

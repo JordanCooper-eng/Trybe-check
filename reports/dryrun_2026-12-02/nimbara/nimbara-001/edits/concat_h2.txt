@@ -1,0 +1,5 @@
+file '/home/user/trybe-ad-studio/deliverables/nimbara/nimbara-001/edits/clip_s1b_d07c8688a8.mp4'
+file '/home/user/trybe-ad-studio/deliverables/nimbara/nimbara-001/edits/clip_s2_992c89e30b.mp4'
+file '/home/user/trybe-ad-studio/deliverables/nimbara/nimbara-001/edits/clip_s3_b979b10602.mp4'
+file '/home/user/trybe-ad-studio/deliverables/nimbara/nimbara-001/edits/clip_s4_0bfb780809.mp4'
+file '/home/user/trybe-ad-studio/deliverables/nimbara/nimbara-001/edits/clip_s5_632b96f708.mp4'

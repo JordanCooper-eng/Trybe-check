@@ -1,0 +1,27 @@
+# [FICTIONAL - DRY RUN] parsed by business-manager from inbox/nimbara_brief.md
+brand: nimbara
+brand_name: Nimbara Home
+program: Cloudlet Creator Program
+product: Cloudlet desk humidifier
+payout: {model: hybrid, flat_fee_usd: 40, commission_pct: 10}
+length_s: {min: 15, max: 30}
+aspect_ratios: ["9:16"]
+placements: [meta_reels, meta_stories]
+ai_policy: "AI and animated content welcome, as long as it's clearly labeled and doesn't pretend to be a real customer review."
+must_haves:
+  - "Show the Cloudlet on a desk in a calm workspace, using brand product photos"
+  - "Mention: runs up to 12 hours on one fill"
+  - "Mention: whisper-quiet (under 28 dB)"
+  - "Mention: auto shut-off when empty"
+  - "CTA: 'Tap to grab yours' or 'Shop Cloudlet'"
+donts:
+  - "No health or medical claims (breathing, colds, allergies, sinus, sleep disorders)"
+  - "Don't name competitors"
+  - "Don't alter the product's look or logo"
+approved_claims:
+  - "runs up to 12 hours on one fill"
+  - "whisper-quiet, under 28 db"
+  - "auto shut-off when the tank is empty"
+  - "usb-c powered"
+  - "fits on any desk"
+assets: [assets/nimbara/packshot_cloudlet.png]
