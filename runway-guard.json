@@ -1,0 +1,15 @@
+{
+  "reference_budget_usd": 10.0,
+  "juno_approved": false,
+  "ad_budget_usd": 0.0,
+  "estimated_cost_usd": {
+    "generate_image": 0.50,
+    "upscale_image": 0.25,
+    "remove_image_background": 0.25,
+    "create_character": 0.50,
+    "create_ad": 5.00,
+    "localize_ad": 5.00,
+    "message_agent_run": 1.00,
+    "answer_agent_run": 1.00
+  }
+}
