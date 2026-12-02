@@ -58,12 +58,13 @@ class RunwayGuardTest(unittest.TestCase):
         self.assertEqual(self.run_guard("mcp__Runway_MCP__generate_image")[0], "allow")
 
     def test_ads_blocked_until_juno_approved(self):
+        self.set_config(juno_approved=False, ad_budget_usd=50)
         decision, reason = self.run_guard("mcp__Runway_MCP__create_ad")
         self.assertEqual(decision, "deny")
         self.assertIn("juno_approved", reason)
 
     def test_ads_need_budget_even_when_approved(self):
-        self.set_config(juno_approved=True)
+        self.set_config(juno_approved=True, ad_budget_usd=0)
         self.assertEqual(self.run_guard("mcp__Runway_MCP__create_ad")[0], "deny")
         self.set_config(juno_approved=True, ad_budget_usd=5)
         self.assertEqual(self.run_guard("mcp__Runway_MCP__create_ad")[0], "allow")
