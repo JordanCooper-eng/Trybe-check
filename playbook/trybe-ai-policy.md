@@ -55,8 +55,8 @@ _Trybe can change these terms "upon posting or notice" (§ intro), so re-read th
 | Brand 4.8.2 | Brands must publish only through Meta/TikTok ad accounts connected to Trybe | Attribution for commission works through connected accounts. |
 | Brand 4.8.4 | **AI similarity detection** (audio, visual and voice-signature) finds content reused off-platform, "even if altered, re-encoded" | Aimed at brands dodging fees, but the same tech would catch reused shots. Keep our uniqueness check. |
 
-## Questions to send Trybe support (in-app, or support email in §3.8; Mon–Fri 9–5 EST, ~24h reply)
-See `deliverables/_messages/trybe_support_questions.md` for the ready-to-send text.
-
-## Support's answers
-_(paste the reply here, with the date; then update CLAUDE.md if anything changes)_
+## Trybe support
+**2026-12-02: Max decided not to contact Trybe support.** We rely on the clauses as written plus our own gates instead:
+the per-brand `ai_ok` check, the product-use rule for §4.2(c), #ad in every caption (§4.3), and the on-screen AI disclosure.
+The drafted questions stay in `deliverables/_messages/trybe_support_questions.md` in case that changes
+(e.g. after an AI-related rejection or a §3.6 removal).
