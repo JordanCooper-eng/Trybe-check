@@ -1,7 +1,7 @@
 {
   "reference_budget_usd": 10.0,
   "juno_approved": true,
-  "ad_budget_usd": 0.0,
+  "ad_budget_usd": 25.0,
   "estimated_cost_usd": {
     "generate_image": 0.50,
     "upscale_image": 0.25,
