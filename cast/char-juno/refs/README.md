@@ -4,11 +4,11 @@ Face anchor picked by Max 2026-12-02: `1ef00568-43bf-4b23-bc5e-afba24e40f48` (po
 
 | ref | task id | ratio | status |
 |---|---|---|---|
-| three_quarter | 29c1a87f-7a0d-4524-859c-3312f7f1fc2e | 3:4 | awaiting Max review |
-| full_body (oat knit) | 77185752-e0a9-4943-9ef3-12eb758c7a61 | 9:16 | awaiting Max review |
-| setting_home_office | eb717a72-4702-4267-81dc-fffab54138ae | 9:16 | awaiting Max review |
-| outfit_denim | 8d5ad320-6d43-435e-9b2c-1da70b1bb3c9 | 3:4 | awaiting Max review |
+| three_quarter | 29c1a87f-7a0d-4524-859c-3312f7f1fc2e | 3:4 | approved 2026-12-02 |
+| full_body (oat knit) | 77185752-e0a9-4943-9ef3-12eb758c7a61 | 9:16 | approved 2026-12-02 |
+| setting_home_office | eb717a72-4702-4267-81dc-fffab54138ae | 9:16 | approved 2026-12-02 |
+| outfit_denim | 8d5ad320-6d43-435e-9b2c-1da70b1bb3c9 | 3:4 | approved 2026-12-02 |
 
 All nano-banana-pro, 1K, 20 credits each (80 total, settled in data/ledger.csv).
 Use these task IDs as `referenceImages[].taskId` / `startFrame.taskId` in later Runway calls.
-Note: bible says age 30-35; the anchor portrait was prompted as 27. Align the bible once Max approves the set.
+Approved by Max 2026-12-02. Bible updated to late 20s to match the anchor.
