@@ -1,0 +1,4 @@
+{"voice_description": "warm, clear mid-range female voice, relaxed pace, light smile in the tone, neutral American accent",
+ "provider": "runway", "tool": "generate_speech", "model": "eleven_v4", "voice": "Niki",
+ "voice_type": "Runway stock preset (not a clone of any real person)",
+ "approved_by": "Max", "created": "2026-12-02"}

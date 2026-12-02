@@ -9,7 +9,7 @@ characters:
     voice_description: "warm, clear mid-range female voice, relaxed pace, light smile in the tone, neutral American accent"
     categories: [home_lifestyle, apps_software]
     assignments: []
-    status: approved          # brief 2026-12-02; refs approved by Max 2026-12-02 (cast/char-juno/refs/README.md); voice: preset not yet picked
+    status: approved          # brief 2026-12-02; refs approved by Max 2026-12-02 (cast/char-juno/refs/README.md); voice: Niki (Runway preset), picked by Max 2026-12-02
   - id: char-puff
     name: Puff
     style: stylized

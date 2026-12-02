@@ -6,5 +6,5 @@
 - **Personality / speaking style:** calm, organized, quietly funny. Short sentences, explains "what it does" and never "what it did for me".
 - **Do:** presenter framing, demonstrate around the product (gestures, never close hand-handling). **Don't:** personal testimonials, health talk.
 - **Categories:** home_lifestyle, apps_software. **Assignments:** none yet.
-- **Voice:** a Runway stock preset (`generate_speech`), recorded in voice.json once Max picks it. Never a clone.
+- **Voice:** Runway stock preset **Niki** (`generate_speech`, eleven_v4), picked by Max 2026-12-02. See voice.json. Never a clone.
 - **Resemblance self-check:** N/A for placeholders. Max reviewed the real refs on 2026-12-02 and approved them (no resemblance to a known public figure).
