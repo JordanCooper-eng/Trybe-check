@@ -19,6 +19,6 @@ nano-banana-pro, 1K, 3:4, 20 credits each (settled in data/ledger.csv). After Ma
 | ref | task id | ratio | status |
 |---|---|---|---|
 | full_body_athleisure (anchor A2) | 545182b1-e836-471e-bc13-9d063155aa79 | 9:16 knee-up | picked by Max 2026-12-03 |
-| three_quarter | 4807d793-5fc2-4ffa-8873-1495c8182648 | 3:4 | awaiting Max approval |
-| setting_home_office | 061bb253-6d41-44c9-aeda-8b9b9bc52fb2 | 9:16 | awaiting Max approval |
-| outfit_casual | 7371bd5d-50c9-4605-b807-8fe9939c3b16 | 3:4 | awaiting Max approval |
+| three_quarter | 4807d793-5fc2-4ffa-8873-1495c8182648 | 3:4 | approved 2026-12-03 |
+| setting_home_office | 061bb253-6d41-44c9-aeda-8b9b9bc52fb2 | 9:16 | approved 2026-12-03 |
+| outfit_casual | 7371bd5d-50c9-4605-b807-8fe9939c3b16 | 3:4 | approved 2026-12-03 |
