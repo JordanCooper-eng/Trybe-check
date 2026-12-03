@@ -2,7 +2,7 @@
 - **Style:** photoreal, matching Juno's look and lighting. **Age range:** late 20s (adult).
 - **Look (original, not based on any real person):** white woman with a warm sun-tan, long straight black hair, dark brown eyes,
   light makeup, small gold necklace. Curvy, fuller figure (a little thicker than Juno and Imani), shown naturally and flatteringly.
-- **Wardrobe:** black fitted tee with high-waist light jeans; sage cardigan; simple sundress for café scenes.
+- **Wardrobe:** athleisure set in sage/taupe (leggings, sports top, zip jacket) as her signature look; also black fitted tee + light jeans, sundress.
 - **Settings:** same as Juno (home office, apartment, café) for group scenes.
 - **Personality / speaking style:** relaxed, dry humor, the practical one who asks "ok but how much / how does it work?".
 - **Do:** presenter / skit roles, group banter about what the product does. **Don't:** personal testimonials, results claims, health talk.

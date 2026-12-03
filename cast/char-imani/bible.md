@@ -2,7 +2,7 @@
 - **Style:** photoreal, matching Juno's look and lighting. **Age range:** late 20s (adult).
 - **Look (original, not based on any real person):** Black woman, warm deep-brown skin, brown hair (shoulder-length soft curls
   or a loose twist-out), natural makeup, small stud earrings, easy open smile. Slim-average build.
-- **Wardrobe:** cream ribbed knit top; rust overshirt; denim jacket over a white tee (works next to Juno's outfits without matching).
+- **Wardrobe:** athleisure set in oat/taupe (leggings, sports top, cropped zip jacket) as her signature look; also cream knit top, denim jacket.
 - **Settings:** same as Juno (home office, apartment, café) for group scenes.
 - **Personality / speaking style:** upbeat, quick-witted "hype friend". Short lines, reacts and asks the questions the viewer would.
 - **Do:** presenter / skit roles, group banter about what the product does. **Don't:** personal testimonials, results claims, health talk.
