@@ -12,3 +12,9 @@ Face anchor picked by Max 2026-12-02: `1ef00568-43bf-4b23-bc5e-afba24e40f48` (po
 All nano-banana-pro, 1K, 20 credits each (80 total, settled in data/ledger.csv).
 Use these task IDs as `referenceImages[].taskId` / `startFrame.taskId` in later Runway calls.
 Approved by Max 2026-12-02. Bible updated to late 20s to match the anchor.
+
+## Added 2026-12-03 (Max: matching athleisure with Imani and Tessa)
+| ref | task id | ratio | status |
+|---|---|---|---|
+| full_body_athleisure (dusty blue/taupe) | feffb4ea-b59e-4e3b-9ec1-4eb5195838ae | 9:16 | awaiting Max review |
+| group_trio (Juno + Imani A2 + Tessa B2, matching athleisure) | aa376e1f-1ad9-4040-8feb-04403ed66192 | 9:16 | casting check, awaiting Max review |
