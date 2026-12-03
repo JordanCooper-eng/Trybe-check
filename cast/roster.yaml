@@ -17,7 +17,7 @@ characters:
     voice_description: "bright, warm female voice, lively pace, playful"
     categories: [home_lifestyle, apps_software]
     assignments: []
-    status: brief_approved    # requested by Max 2026-12-03 (Black woman, late 20s, brown hair); refs being made
+    status: refs_ready        # anchors picked by Max 2026-12-03; ref set awaiting approval
   - id: char-tessa
     name: Tessa Hale
     style: photoreal
@@ -25,7 +25,7 @@ characters:
     voice_description: "smooth, low-mid female voice, unhurried, deadpan"
     categories: [home_lifestyle, apps_software]
     assignments: []
-    status: brief_approved    # requested by Max 2026-12-03 (white woman, tan, black hair, curvier build); refs being made
+    status: refs_ready        # anchors picked by Max 2026-12-03; ref set awaiting approval
   - id: char-puff
     name: Puff
     style: stylized

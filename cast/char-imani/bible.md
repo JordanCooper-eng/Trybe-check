@@ -9,3 +9,4 @@
 - **Categories:** home_lifestyle, apps_software (same as Juno, so the trio can appear together). **Assignments:** none yet.
 - **Voice:** a Runway stock preset, picked by Max after the refs. Never a clone.
 - **Resemblance self-check:** Max reviews the refs; no resemblance to any known public figure.
+- **Anchor (source of truth for face/look):** Runway task `545182b1-e836-471e-bc13-9d063155aa79`, picked by Max 2026-12-03. Ref set awaiting Max approval.
