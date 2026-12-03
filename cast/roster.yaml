@@ -10,6 +10,22 @@ characters:
     categories: [home_lifestyle, apps_software]
     assignments: []
     status: approved          # brief 2026-12-02; refs approved by Max 2026-12-02 (cast/char-juno/refs/README.md); voice: Niki (Runway preset), picked by Max 2026-12-02
+  - id: char-imani
+    name: Imani Cole
+    style: photoreal
+    persona: "Upbeat, quick-witted friend of Juno; asks the viewer's questions; late 20s"
+    voice_description: "bright, warm female voice, lively pace, playful"
+    categories: [home_lifestyle, apps_software]
+    assignments: []
+    status: brief_approved    # requested by Max 2026-12-03 (Black woman, late 20s, brown hair); refs being made
+  - id: char-tessa
+    name: Tessa Hale
+    style: photoreal
+    persona: "Relaxed, dry-humored practical friend of Juno; late 20s"
+    voice_description: "smooth, low-mid female voice, unhurried, deadpan"
+    categories: [home_lifestyle, apps_software]
+    assignments: []
+    status: brief_approved    # requested by Max 2026-12-03 (white woman, tan, black hair, curvier build); refs being made
   - id: char-puff
     name: Puff
     style: stylized

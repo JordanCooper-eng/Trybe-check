@@ -4,3 +4,6 @@ date,category,brand,ad_id,shot_id,model,credits,usd,note,status
 2026-12-02,runway_credits,_cast,char-juno,,nano-banana-pro,20.00,0.20,auto-estimate by budget_guard; tool=Runway_MCP/generate_image; est=20.00,actual
 2026-12-02,runway_credits,_cast,char-juno,,nano-banana-pro,20.00,0.20,auto-estimate by budget_guard; tool=Runway_MCP/generate_image; est=20.00,actual
 2026-12-02,runway_credits,_cast,char-juno,,nano-banana-pro,20.00,0.20,auto-estimate by budget_guard; tool=Runway_MCP/generate_image; est=20.00,actual
+2026-12-03,runway_credits,_cast,char-imani,,nano-banana-pro,40.00,0.40,auto-estimate by budget_guard; tool=Runway_MCP/generate_image; est=40.00,actual
+2026-12-03,runway_credits,_cast,char-tessa,,nano-banana-pro,40.00,0.40,auto-estimate by budget_guard; tool=Runway_MCP/generate_image; est=40.00,actual
+2026-12-03,runway_credits,smooche,outside-studio,,Runway ad agent (create_ad) + seedance-2.5 + lyria-3-pro,1621,16.21,"Spent in Runway outside the studio guard, 2026-12-03 00:27-00:50 UTC: Smooche brand board, imagery, music, 15s vertical + 4:5 ads. Derived from balance 9560 -> 7899 (minus 40 for char-imani).",actual
